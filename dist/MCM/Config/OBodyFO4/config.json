@@ -11,7 +11,7 @@
       "id": "iFemaleBody:General",
       "text": "Female body",
       "type": "dropdown",
-      "help": "Auto uses the body that has presets installed; if both do, Fusion Girl. Applies on next game start.",
+      "help": "Auto uses the body with the most presets installed (Fusion Girl on a tie). Set it by hand if Auto picks the wrong one. Applies on next game start.",
       "valueOptions": {
         "options": [
           "Auto",

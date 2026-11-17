@@ -627,9 +627,12 @@ namespace {
         if (cfg.femaleBody == 2) {
             female = Body::kCBBE;
         } else if (cfg.femaleBody != 1) {  // Auto
-            if (cb > 0 && fg == 0) female = Body::kCBBE;
+            // the body with more presets wins (a few FG versions of CBBE presets must not
+            // switch a CBBE setup to Fusion Girl); tie goes to Fusion Girl
+            if (cb > fg) female = Body::kCBBE;
             if (fg > 0 && cb > 0) {
-                REX::WARN("found FusionGirl ({}) and CBBE ({}) presets; using FusionGirl (change it in the MCM if you use CBBE)", fg, cb);
+                REX::WARN("found FusionGirl ({}) and CBBE ({}) presets; Auto picked {} (set Female body in the MCM if that is wrong)",
+                    fg, cb, BodyName(female));
             }
         }
         REX::INFO("female body: {}", BodyName(female));
@@ -710,7 +713,7 @@ extern "C" __declspec(dllexport) bool F4SEPlugin_Query(const F4SE::QueryInterfac
 {
     a_info->infoVersion = F4SE::PluginInfo::kVersion;
     a_info->name = "OBodyFO4";
-    a_info->version = 91;
+    a_info->version = 92;
     return !a_f4se->IsEditor();
 }
 
